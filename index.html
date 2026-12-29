@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5C1520">
+<meta name="robots" content="noindex">
+<title>لوحة الفريق</title>
+<style>
+  :root{
+    --maroon:#5C1520;
+    --maroon-soft:#7A2733;
+    --maroon-tint:#EFE0DF;
+    --cream:#FAF3E6;
+    --cream-deep:#F2E7D3;
+    --card:#FFFDF8;
+    --line:#E3D3C4;
+    --ink:#2B1A18;
+    --muted:#7A6660;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Helvetica Neue",Arial,sans-serif;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 40px}
+
+  header.top{
+    background:var(--maroon);
+    color:var(--cream);
+    border-radius:18px;
+    padding:22px 22px 20px;
+    box-shadow:0 6px 18px rgba(92,21,32,.18);
+  }
+  header.top h1{margin:0;font-size:26px;letter-spacing:0}
+  header.top p{margin:6px 0 0;font-size:15px;color:#EBD9CF}
+  .badge{
+    display:inline-block;
+    margin-top:14px;
+    background:rgba(250,243,230,.12);
+    border:1px solid rgba(250,243,230,.32);
+    color:var(--cream);
+    border-radius:999px;
+    padding:4px 12px;
+    font-size:13px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:18px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px 16px 16px;
+    display:flex;
+    flex-direction:column;
+    min-height:100%;
+  }
+  .head{display:flex;align-items:center;gap:10px}
+  .avatar{
+    flex:0 0 auto;
+    width:42px;height:42px;border-radius:50%;
+    background:var(--maroon);
+    color:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;font-weight:700;
+  }
+  .name{margin:0;font-size:18px;color:var(--maroon)}
+  .role{margin:2px 0 0;font-size:13px;color:var(--muted)}
+
+  .state{
+    margin-top:16px;
+    display:flex;align-items:center;gap:8px;
+    font-size:14px;color:var(--muted);
+  }
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--maroon);flex:0 0 auto}
+  .dot.wait{background:var(--maroon-soft);opacity:.65}
+  .dot.done{background:var(--maroon);opacity:.35}
+  .state b{color:var(--ink);font-size:15px;font-weight:700}
+
+  ul.counts{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+  ul.counts li{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:9px 0;border-bottom:1px solid var(--line);
+    font-size:14px;color:var(--ink);
+  }
+  ul.counts li:last-child{border-bottom:0}
+  .label{display:flex;align-items:center;gap:8px}
+  .num{
+    min-width:34px;text-align:center;
+    background:var(--maroon-tint);
+    color:var(--maroon);
+    border-radius:8px;
+    padding:2px 8px;
+    font-weight:700;font-size:15px;
+  }
+
+  .updated{
+    margin-top:auto;
+    padding-top:14px;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .updated span{color:var(--ink);font-weight:600}
+
+  footer.foot{
+    margin-top:22px;
+    text-align:center;
+    font-size:13px;
+    color:var(--muted);
+  }
+  footer.foot .rule{
+    height:1px;background:var(--line);margin:0 auto 14px;max-width:220px;
+  }
+
+  @media (max-width:760px){
+    .wrap{padding:18px 14px 32px}
+    header.top{padding:18px 16px;border-radius:14px}
+    header.top h1{font-size:22px}
+    header.top p{font-size:14px}
+    .grid{grid-template-columns:1fr;gap:12px}
+    .card{padding:16px 14px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .card{transition:box-shadow .2s ease}
+    .card:hover{box-shadow:0 4px 14px rgba(92,21,32,.08)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>لوحة الفريق</h1>
+    <p>نظرة سريعة على حالة المساعدين</p>
+    <div class="badge">عرض عام · بدون تفاصيل</div>
+  </header>
+
+  <main class="grid">
+
+    <section class="card" aria-label="إنستنكت">
+      <div class="head">
+        <div class="avatar" aria-hidden="true">إ</div>
+        <div>
+          <h2 class="name">إنستنكت</h2>
+          <p class="role">المساعد الأول</p>
+        </div>
+      </div>
+      <div class="state"><span class="dot"></span><span>الحالة: <b>شغال</b></span></div>
+      <ul class="counts">
+        <li><span class="label">شغال</span><span class="num">2</span></li>
+        <li><span class="label">مستني قرار</span><span class="num">1</span></li>
+        <li><span class="label">خلص</span><span class="num">5</span></li>
+      </ul>
+      <div class="updated">آخر تحديث: <span>دلوقتي</span></div>
+    </section>
+
+    <section class="card" aria-label="مساعد أبوغاليه">
+      <div class="head">
+        <div class="avatar" aria-hidden="true">أ</div>
+        <div>
+          <h2 class="name">مساعد أبوغاليه</h2>
+          <p class="role">مساعد المنصة</p>
+        </div>
+      </div>
+      <div class="state"><span class="dot wait"></span><span>الحالة: <b>مستني قرار</b></span></div>
+      <ul class="counts">
+        <li><span class="label">شغال</span><span class="num">1</span></li>
+        <li><span class="label">مستني قرار</span><span class="num">2</span></li>
+        <li><span class="label">خلص</span><span class="num">4</span></li>
+      </ul>
+      <div class="updated">آخر تحديث: <span>من شوية</span></div>
+    </section>
+
+    <section class="card" aria-label="دراعه اليمين">
+      <div class="head">
+        <div class="avatar" aria-hidden="true">ي</div>
+        <div>
+          <h2 class="name">دراعه اليمين</h2>
+          <p class="role">المساعد الثالث</p>
+        </div>
+      </div>
+      <div class="state"><span class="dot done"></span><span>الحالة: <b>خلص</b></span></div>
+      <ul class="counts">
+        <li><span class="label">شغال</span><span class="num">1</span></li>
+        <li><span class="label">مستني قرار</span><span class="num">0</span></li>
+        <li><span class="label">خلص</span><span class="num">3</span></li>
+      </ul>
+      <div class="updated">آخر تحديث: <span>النهارده</span></div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="rule"></div>
+    صفحة حالة عامة — التفاصيل الكاملة عند هير
+  </footer>
+
+</div>
+</body>
+</html>
